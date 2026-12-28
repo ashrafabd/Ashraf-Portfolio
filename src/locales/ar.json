@@ -35,6 +35,10 @@
     "downloadResume": "تحميل السيرة الذاتية",
     "getInTouch": "تواصل معي"
   },
+  "weather": {
+    "pause": "إيقاف حركة الطقس",
+    "play": "تشغيل حركة الطقس"
+  },
   "home": {
     "featuredSkills": "المهارات المميزة",
     "featuredSkillsDescription": "المهارات الأساسية المكتسبة عبر SaaS، التكنولوجيا المالية، والمنصات السحابية.",

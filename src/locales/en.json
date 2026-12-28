@@ -35,6 +35,10 @@
     "downloadResume": "Download Resume",
     "getInTouch": "Get in Touch"
   },
+  "weather": {
+    "pause": "Pause weather animation",
+    "play": "Play weather animation"
+  },
   "home": {
     "featuredSkills": "Featured Skills",
     "featuredSkillsDescription": "Core competencies honed across enterprise SaaS, fintech, and cloud platforms.",

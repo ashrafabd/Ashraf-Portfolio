@@ -17,7 +17,7 @@ export function PageHeader({ title, description, children }) {
 export function Section({ title, description, shaded = false, children }) {
   return (
     <section className={cn("py-16 lg:py-24", shaded && "bg-surface")}>
-      <div className="container-wide split">
+      <div className="container-wide split relative">
         <div>
           <h2 className="text-2xl font-semibold leading-snug sm:text-3xl">
             {title}
