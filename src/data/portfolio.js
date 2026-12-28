@@ -3,8 +3,11 @@ export const siteConfig = {
   title: "Software Quality Assurance Engineer",
   tagline: "QA engineer building reliable automation and quality systems.",
   email: "ashrafmoneer1@yahoo.com",
-  location: "Jenin · Palestine",
-  resumeUrl: "/resume.pdf",
+  location: "Jenin, Palestine",
+  // null until public/resume.pdf is added (see vite.config.js).
+  resumeUrl: import.meta.env.VITE_HAS_RESUME
+    ? `${import.meta.env.BASE_URL}resume.pdf`
+    : null,
   social: {
     linkedin: "https://www.linkedin.com/in/ashraf-abd-alkhaliq-165b45236",
     github: "https://github.com/ashrafabd",
@@ -212,8 +215,6 @@ export const experiences = [
   },
 ];
 
-export const experienceFilters = ["All", "QA", "Automation", "Development"];
-
 export const projects = [
   {
     id: 1,
@@ -294,7 +295,7 @@ export const projects = [
       "Apple-inspired minimalism with Linear-grade motion and accessibility.",
     results: "Fully responsive, accessible, dark/light mode portfolio.",
     github: "https://github.com/ashrafabd/Ashraf-Portfolio",
-    demo: "/",
+    demo: null,
   },
 ];
 
@@ -393,16 +394,6 @@ export const certifications = [
     verifyUrl: "https://cloud.google.com/certification",
     logo: "GCP",
   },
-];
-
-export const certProviders = [
-  "All",
-  "ISTQB",
-  "AWS",
-  "Scrum Alliance",
-  "TAU",
-  "Postman",
-  "Google",
 ];
 
 export const courses = [
@@ -506,13 +497,6 @@ export const awards = [
   },
 ];
 
-export const awardStats = [
-  { label: "Total Awards", value: "5" },
-  { label: "Company Level", value: "2" },
-  { label: "Department Level", value: "1" },
-  { label: "Community", value: "1" },
-];
-
 export const blogPosts = [
   {
     id: 1,
@@ -589,17 +573,14 @@ export const achievements = [
   {
     title: "Zero Critical Defects",
     description: "Two consecutive PCI audit cycles without critical findings.",
-    icon: "shield",
   },
   {
     title: "92% Test Coverage",
     description:
       "Critical user paths fully automated across enterprise platform.",
-    icon: "target",
   },
   {
     title: "70% Faster CI",
     description: "Parallel test execution slashed pipeline duration.",
-    icon: "zap",
   },
 ];

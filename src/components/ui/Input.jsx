@@ -1,15 +1,17 @@
-import { forwardRef } from 'react'
-import { cn } from '@/lib/utils'
+import { cn } from "@/lib/utils";
 
-export const Input = forwardRef(function Input({ className, ...props }, ref) {
+const fieldClasses =
+  "w-full rounded-md border border-field bg-page px-4 text-base placeholder:text-muted";
+
+export function Input({ className, ...props }) {
+  return <input className={cn(fieldClasses, "h-12", className)} {...props} />;
+}
+
+export function Textarea({ className, ...props }) {
   return (
-    <input
-      ref={ref}
-      className={cn(
-        'flex h-12 w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 px-4 text-sm transition-colors placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500',
-        className,
-      )}
+    <textarea
+      className={cn(fieldClasses, "min-h-40 resize-y py-3", className)}
       {...props}
     />
-  )
-})
+  );
+}

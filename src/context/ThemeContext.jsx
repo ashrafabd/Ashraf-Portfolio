@@ -17,6 +17,9 @@ export function ThemeProvider({ children }) {
     } else {
       root.classList.remove('dark')
     }
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', theme === 'dark' ? '#0e1b16' : '#ffffff')
     localStorage.setItem('theme', theme)
   }, [theme])
 

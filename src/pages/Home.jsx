@@ -1,15 +1,5 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Download,
-  Shield,
-  Target,
-  Zap,
-  Quote,
-  ExternalLink,
-} from "lucide-react";
-import heroGraphic from "@/assets/hero.png";
+import { Download } from "lucide-react";
 import { usePageSEO } from "@/hooks/usePageSEO";
 import { useTranslation } from "@/context/LocaleContext";
 import {
@@ -21,354 +11,161 @@ import {
   testimonials,
 } from "@/data/portfolio";
 import { Button } from "@/components/ui/Button";
-import { Badge } from "@/components/ui/Badge";
-import { Card } from "@/components/ui/Card";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { StatCard } from "@/components/ui/SkillBar";
-import {
-  staggerContainer,
-  staggerItem,
-  fadeInUp,
-  slideInLeft,
-  slideInRight,
-  viewportOnce,
-} from "@/lib/motion";
+import { Section } from "@/components/ui/Section";
+import { CheckList } from "@/components/ui/Status";
+import { ResumeRun } from "@/components/ResumeRun";
 
-const iconMap = { shield: Shield, target: Target, zap: Zap };
+function ResumeButton({ label }) {
+  if (!siteConfig.resumeUrl) return null;
+  return (
+    <Button href={siteConfig.resumeUrl} download variant="outlineOnBrand">
+      <Download className="h-5 w-5" aria-hidden="true" />
+      {label}
+    </Button>
+  );
+}
 
 export default function Home() {
   usePageSEO();
   const t = useTranslation();
-
-  const featuredProjects = projects.slice(0, 3);
+  const statLabels = [
+    t.home.yearsOfExperience,
+    t.home.projectsCompleted,
+    t.home.certifications,
+    t.home.awards,
+  ];
 
   return (
-    <div>
-      {/* Hero */}
-      <section className="relative overflow-hidden section-padding min-h-[90vh] flex items-center">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl" />
-        </div>
-
-        <div className="container-wide mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              variants={slideInLeft}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <Badge className="mb-6">{t.hero.available}</Badge>
-              <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-zinc-900 dark:text-white leading-[1.05]">
-                {t.site.shortName}
-              </h1>
-              <p className="mt-4 text-xl sm:text-2xl text-zinc-600 dark:text-zinc-400 font-medium">
-                {t.site.title}
-              </p>
-              <p className="mt-6 text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl">
-                {t.hero.description}
-              </p>
-              <div className="flex flex-wrap gap-4 mt-10">
-                <a href={siteConfig.resumeUrl} download>
-                  <Button size="lg">
-                    <Download className="w-5 h-5" />
-                    {t.hero.downloadResume}
-                  </Button>
-                </a>
-                <Link to="/contact">
-                  <Button variant="outline" size="lg">
-                    {t.hero.getInTouch}
-                    <ArrowRight className="w-5 h-5" />
-                  </Button>
-                </Link>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              variants={slideInRight}
-              transition={{
-                duration: 0.7,
-                delay: 0.2,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="relative flex justify-center"
-            >
-              <div className="relative">
-                <div className="w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-3xl overflow-hidden glass-card p-1">
-                  <div className="w-full h-full rounded-[1.35rem] bg-gradient-to-br from-indigo-500/20 via-violet-500/10 to-zinc-900 flex items-end justify-center overflow-hidden">
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <img
-                        src={heroGraphic}
-                        alt=""
-                        className="w-48 h-48 object-contain opacity-80"
-                      />
-                    </div>
-                    <div className="relative z-10 w-full p-6 bg-gradient-to-t from-zinc-950/90 to-transparent">
-                      <div className="flex items-center gap-4">
-                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-2xl font-bold text-white font-display shadow-lg">
-                          A
-                        </div>
-                        <div>
-                          <p className="font-semibold text-white">
-                            {t.site.name}
-                          </p>
-                          <p className="text-sm text-zinc-400">
-                            {t.site.title}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <motion.div
-                  animate={{ y: [0, -8, 0] }}
-                  transition={{
-                    duration: 4,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className="absolute -top-4 -right-4 glass-card px-4 py-2 text-sm font-medium"
-                >
-                  {t.hero.years}
-                </motion.div>
-                <motion.div
-                  animate={{ y: [0, 8, 0] }}
-                  transition={{
-                    duration: 5,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className="absolute -bottom-4 -left-4 glass-card px-4 py-2 text-sm font-medium"
-                >
-                  {t.hero.certified}
-                </motion.div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section className="section-padding bg-zinc-50/80 dark:bg-zinc-900/30">
-        <div className="container-wide mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-            variants={staggerContainer}
-            className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6"
-          >
-            {stats.map((stat, i) => {
-              const statKeys = [
-                t.home.yearsOfExperience,
-                t.home.projectsCompleted,
-                t.home.certifications,
-                t.home.awards,
-              ];
-              return (
-                <motion.div key={stat.label} variants={staggerItem}>
-                  <StatCard label={statKeys[i]} value={stat.value} />
-                </motion.div>
-              );
-            })}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Featured Skills */}
-      <section className="section-padding">
-        <div className="container-wide mx-auto">
-          <SectionHeading
-            eyebrow={t.home.featuredSkills}
-            title={t.home.featuredSkills}
-            description={t.home.featuredSkillsDescription}
-          />
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-            variants={staggerContainer}
-            className="flex flex-wrap justify-center gap-3"
-          >
-            {featuredSkills.map((skill) => (
-              <motion.div key={skill} variants={staggerItem}>
-                <Badge className="text-sm px-5 py-2.5">{skill}</Badge>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Featured Projects */}
-      <section className="section-padding bg-zinc-50/80 dark:bg-zinc-900/30">
-        <div className="container-wide mx-auto">
-          <SectionHeading
-            eyebrow={t.home.work}
-            title={t.home.portfolio}
-            description={t.home.portfolioDescription}
-          />
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-            variants={staggerContainer}
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
-          >
-            {featuredProjects.map((project) => (
-              <motion.div key={project.id} variants={staggerItem}>
-                <Card className="h-full flex flex-col">
-                  <div className="h-40 rounded-xl bg-gradient-to-br from-indigo-500/20 to-violet-500/10 mb-5 flex items-center justify-center">
-                    <span className="text-4xl font-display font-bold text-indigo-500/40">
-                      {project.title.charAt(0)}
-                    </span>
-                  </div>
-                  <Badge variant="outline" className="w-fit mb-3">
-                    {project.category}
-                  </Badge>
-                  <h3 className="text-xl font-semibold mb-2">
-                    {project.title}
-                  </h3>
-                  <p className="text-zinc-600 dark:text-zinc-400 text-sm flex-1 leading-relaxed">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2 mt-4">
-                    {project.technologies.slice(0, 3).map((tech) => (
-                      <span
-                        key={tech}
-                        className="text-xs text-zinc-500 dark:text-zinc-500"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </Card>
-              </motion.div>
-            ))}
-          </motion.div>
-          <div className="text-center mt-12">
-            <Link to="/projects">
-              <Button variant="outline">
-                {t.home.portfolio}
-                <ArrowRight className="w-4 h-4" />
+    <>
+      <section className="on-brand bg-brand text-white">
+        <div className="container-wide grid items-center gap-12 py-14 lg:grid-cols-[7fr_5fr] lg:py-20">
+          <div>
+            <h1 className="text-4xl font-semibold leading-[1.12] sm:text-5xl lg:text-6xl">
+              {t.site.name}
+            </h1>
+            <p className="mt-5 font-display text-xl sm:text-2xl">
+              {t.site.title}
+            </p>
+            <p className="mt-5 max-w-xl text-lg text-[#d3e8de]">
+              {t.hero.description}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button to="/contact" variant="signal">
+                {t.hero.getInTouch}
               </Button>
-            </Link>
+              <ResumeButton label={t.hero.downloadResume} />
+            </div>
+            <p className="mt-5 text-[#d3e8de]">{t.hero.available}</p>
+          </div>
+          <ResumeRun />
+        </div>
+      </section>
+
+      <div className="border-b border-line">
+        <dl className="container-wide grid grid-cols-2 gap-x-6 gap-y-6 py-8 lg:grid-cols-4">
+          {stats.map((stat, i) => (
+            <div key={stat.label} className="flex flex-col-reverse">
+              <dt className="text-muted">{statLabels[i]}</dt>
+              <dd className="font-display text-2xl font-semibold">
+                <bdi dir="ltr">{stat.value}</bdi>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <Section
+        title={t.home.featuredSkills}
+        description={t.home.featuredSkillsDescription}
+      >
+        <ul className="flex flex-wrap gap-x-8 gap-y-2 font-display text-2xl font-medium leading-snug sm:text-3xl">
+          {featuredSkills.map((skill) => (
+            <li key={skill}>{skill}</li>
+          ))}
+        </ul>
+        <Link to="/skills" className="inline-link mt-8 inline-block">
+          {t.home.allSkills}
+        </Link>
+      </Section>
+
+      <Section
+        shaded
+        title={t.home.portfolio}
+        description={t.home.portfolioDescription}
+      >
+        <ul className="space-y-10">
+          {projects.slice(0, 3).map((project) => (
+            <li key={project.id}>
+              <h3 className="text-xl font-semibold">{project.title}</h3>
+              <p className="mt-2 max-w-2xl text-muted">{project.description}</p>
+              <CheckList
+                items={[project.results]}
+                className="mt-3 max-w-2xl font-medium"
+              />
+            </li>
+          ))}
+        </ul>
+        <Link to="/projects" className="inline-link mt-10 inline-block">
+          {t.home.allProjects}
+        </Link>
+      </Section>
+
+      <Section title={t.home.results} description={t.home.resultsDescription}>
+        <dl className="space-y-8">
+          {achievements.map((item) => (
+            <div
+              key={item.title}
+              className="grid gap-x-8 gap-y-1 sm:grid-cols-2 sm:items-baseline"
+            >
+              <dt className="font-display text-xl font-semibold">
+                {item.title}
+              </dt>
+              <dd className="text-muted">{item.description}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      <Section
+        shaded
+        title={t.home.testimonials}
+        description={t.home.testimonialsDescription}
+      >
+        <div className="space-y-10">
+          {testimonials.map((item) => (
+            <figure key={item.author}>
+              <blockquote className="max-w-2xl font-display text-xl leading-relaxed">
+                &ldquo;{item.quote}&rdquo;
+              </blockquote>
+              <figcaption className="mt-3">
+                <p className="text-muted">
+                  <span className="font-medium text-ink">{item.author}</span>,{" "}
+                  {item.role}, {item.company}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </Section>
+
+      <section className="on-brand bg-brand py-16 text-white lg:py-20">
+        <div className="container-wide flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+          <div>
+            <h2 className="text-3xl font-semibold leading-tight sm:text-4xl">
+              {t.home.contactCTA}
+            </h2>
+            <p className="mt-3 max-w-xl text-lg text-[#d3e8de]">
+              {t.home.contactDescription}
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Button to="/contact" variant="signal">
+              {t.home.contactButton}
+            </Button>
+            <ResumeButton label={t.hero.downloadResume} />
           </div>
         </div>
       </section>
-
-      {/* Achievements */}
-      <section className="section-padding">
-        <div className="container-wide mx-auto">
-          <SectionHeading
-            eyebrow={t.home.work}
-            title={t.home.portfolio}
-            description={t.home.portfolioDescription}
-          />
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-            variants={staggerContainer}
-            className="grid md:grid-cols-3 gap-6"
-          >
-            {achievements.map((item) => {
-              const Icon = iconMap[item.icon];
-              return (
-                <motion.div key={item.title} variants={staggerItem}>
-                  <Card>
-                    <div className="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center mb-4">
-                      <Icon className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
-                    </div>
-                    <h3 className="text-lg font-semibold mb-2">{item.title}</h3>
-                    <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
-                      {item.description}
-                    </p>
-                  </Card>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="section-padding bg-zinc-50/80 dark:bg-zinc-900/30">
-        <div className="container-wide mx-auto">
-          <SectionHeading
-            eyebrow={t.home.testimonials || "Testimonials"}
-            title={t.home.testimonialsTitle || "What Leaders Say"}
-            description={
-              t.home.testimonialsDescription ||
-              "Feedback from engineering managers and directors I've partnered with."
-            }
-          />
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-            variants={staggerContainer}
-            className="grid md:grid-cols-3 gap-6"
-          >
-            {testimonials.map((t) => (
-              <motion.div key={t.author} variants={staggerItem}>
-                <Card hover={false} className="h-full">
-                  <Quote className="w-8 h-8 text-indigo-500/30 mb-4" />
-                  <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed mb-6">
-                    &ldquo;{t.quote}&rdquo;
-                  </p>
-                  <div>
-                    <p className="font-semibold">{t.author}</p>
-                    <p className="text-sm text-zinc-500">
-                      {t.role}, {t.company}
-                    </p>
-                  </div>
-                </Card>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Contact CTA */}
-      <section className="section-padding">
-        <div className="container-wide mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-            variants={fadeInUp}
-            transition={{ duration: 0.6 }}
-            className="glass-card p-10 lg:p-16 text-center relative overflow-hidden"
-          >
-            <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-violet-500/5" />
-            <div className="relative z-10">
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight mb-4">
-                {t.home.contactCTA}
-              </h2>
-              <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto mb-8">
-                {t.home.contactDescription}
-              </p>
-              <div className="flex flex-wrap justify-center gap-4">
-                <Link to="/contact">
-                  <Button size="lg">
-                    {t.home.contactButton}
-                    <ExternalLink className="w-4 h-4" />
-                  </Button>
-                </Link>
-                <a href={siteConfig.resumeUrl} download>
-                  <Button variant="outline" size="lg">
-                    <Download className="w-4 h-4" />
-                    {t.hero.downloadResume}
-                  </Button>
-                </a>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-    </div>
+    </>
   );
 }

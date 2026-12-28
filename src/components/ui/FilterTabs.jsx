@@ -1,24 +1,25 @@
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/context/LocaleContext";
 
-export function FilterTabs({ filters, active, onChange, className }) {
+export function FilterTabs({ filters, active, onChange, label }) {
   const t = useTranslation();
 
   return (
-    <div className={cn("flex flex-wrap gap-2 justify-center", className)}>
+    <div role="group" aria-label={label} className="flex flex-wrap gap-2">
       {filters.map((filter) => (
         <button
           key={filter}
           type="button"
+          aria-pressed={active === filter}
           onClick={() => onChange(filter)}
           className={cn(
-            "px-4 py-2 rounded-full text-sm font-medium transition-all duration-200",
+            "min-h-10 rounded-md border px-4 text-sm font-medium transition-colors",
             active === filter
-              ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/25"
-              : "bg-zinc-100 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white",
+              ? "border-brand bg-brand text-white"
+              : "border-field hover:bg-surface",
           )}
         >
-          {filter === "All" ? t.common.all : filter}
+          {t.categories[filter] || filter}
         </button>
       ))}
     </div>

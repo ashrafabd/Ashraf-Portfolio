@@ -1,17 +1,21 @@
-import { Search } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { Search } from "lucide-react";
+import { Input } from "./Input";
 
-export function SearchInput({ value, onChange, placeholder = 'Search...', className }) {
+export function SearchInput({ value, onChange, placeholder }) {
   return (
-    <div className={cn('relative', className)}>
-      <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
-      <input
+    <div className="relative w-full lg:max-w-xs">
+      <Search
+        className="absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+        aria-hidden="true"
+      />
+      <Input
         type="search"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full h-12 pl-11 pr-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-colors"
+        aria-label={placeholder}
+        className="h-11 ps-11"
       />
     </div>
-  )
+  );
 }
