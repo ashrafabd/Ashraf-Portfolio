@@ -29,7 +29,6 @@ export const navLinks = [
   { key: "projects", path: "/projects" },
   { key: "skills", path: "/skills" },
   { key: "certifications", path: "/certifications" },
-  { key: "courses", path: "/courses" },
   { key: "awards", path: "/awards" },
   { key: "blog", path: "/blog" },
   { key: "contact", path: "/contact" },
@@ -419,54 +418,6 @@ export const certifications = [
     organization: "Milestones, with Aurora Technologies",
     date: "2026",
     certificateUrl: `${import.meta.env.BASE_URL}certificates/ai-driven-test-case-generation.pdf`,
-  },
-];
-
-export const courses = [
-  {
-    id: 1,
-    name: "Advanced Playwright Techniques",
-    provider: "Test Automation University",
-    date: "2024",
-    progress: 100,
-    skills: ["Playwright", "Parallel Execution", "Visual Testing"],
-    certificate: true,
-  },
-  {
-    id: 2,
-    name: "API Testing with Postman",
-    provider: "Postman Academy",
-    date: "2023",
-    progress: 100,
-    skills: ["REST APIs", "Newman", "Mock Servers"],
-    certificate: true,
-  },
-  {
-    id: 3,
-    name: "Performance Testing with k6",
-    provider: "Grafana Labs",
-    date: "2023",
-    progress: 100,
-    skills: ["Load Testing", "Grafana", "Thresholds"],
-    certificate: true,
-  },
-  {
-    id: 4,
-    name: "TypeScript for Test Engineers",
-    provider: "Frontend Masters",
-    date: "2024",
-    progress: 85,
-    skills: ["TypeScript", "Generics", "Type Safety"],
-    certificate: false,
-  },
-  {
-    id: 5,
-    name: "CI/CD for Quality Engineers",
-    provider: "LinkedIn Learning",
-    date: "2022",
-    progress: 100,
-    skills: ["GitHub Actions", "Jenkins", "Quality Gates"],
-    certificate: true,
   },
 ];
 

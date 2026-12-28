@@ -12,7 +12,6 @@
     "projects": "Projects",
     "skills": "Skills",
     "certifications": "Certifications",
-    "courses": "Courses",
     "awards": "Awards",
     "blog": "Blog",
     "contact": "Contact"
@@ -85,19 +84,12 @@
   "skills": {
     "title": "Skills",
     "description": "A comprehensive toolkit spanning manual testing, automation engineering, and modern DevOps practices.",
-    "evidenceNote": "Under each skill are the jobs, projects and courses where I used it."
+    "evidenceNote": "Under each skill are the jobs and projects where I used it."
   },
   "certifications": {
     "title": "Certifications",
     "description": "Certificates in AI-driven testing, generative AI, prompt engineering, and agentic AI systems.",
     "view": "View certificate (PDF)"
-  },
-  "courses": {
-    "title": "Courses",
-    "description": "Continuous learning journey and completed courses.",
-    "completed": "Completed",
-    "inProgress": "In progress",
-    "certified": "Certificate earned"
   },
   "awards": {
     "title": "Awards",
