@@ -10,7 +10,7 @@ const checks = [
   { key: "api", path: "/experience" },
   { key: "fullstack", path: "/experience" },
   { key: "degree", path: "/about" },
-  { key: "istqb", path: "/certifications" },
+  { key: "ai", path: "/certifications" },
 ];
 
 const STEP_MS = 260;

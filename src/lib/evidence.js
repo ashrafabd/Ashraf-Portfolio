@@ -5,6 +5,8 @@ const aliases = {
   "Automation Testing": ["Cypress", "Playwright"],
   "API Testing": ["Postman", "Pact"],
   "Email Testing": ["SMTP", "Novu"],
+  "Cucumber BDD": ["Cucumber"],
+  MongoDB: ["MERN"],
 };
 
 /** Jobs, projects and courses that list this skill. */

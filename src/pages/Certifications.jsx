@@ -25,16 +25,13 @@ export default function Certifications() {
           <Record key={cert.id} when={<p>{cert.date}</p>}>
             <h2 className="text-xl font-semibold">{cert.title}</h2>
             <p className="mt-1">{cert.organization}</p>
-            <p className="mt-3 text-muted">
-              {t.certifications.id}: <bdi>{cert.credentialId}</bdi>
-            </p>
             <a
-              href={cert.verifyUrl}
+              href={cert.certificateUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-link mt-3 inline-block"
             >
-              {t.certifications.verify.replace("{provider}", cert.provider)}
+              {t.certifications.view}
             </a>
           </Record>
         ))}

@@ -47,6 +47,11 @@ export default function Contact() {
       href: siteConfig.social.email,
     },
     {
+      label: t.contact.phone,
+      text: <bdi dir="ltr">{siteConfig.phone}</bdi>,
+      href: `tel:${siteConfig.phone}`,
+    },
+    {
       label: t.footer.linkedin,
       text: siteConfig.name,
       href: siteConfig.social.linkedin,

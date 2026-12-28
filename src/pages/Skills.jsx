@@ -24,23 +24,21 @@ export default function Skills() {
           title={t.categories[category] || category}
         >
           <ul className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
-            {[...skills]
-              .sort((a, b) => b.level - a.level)
-              .map(({ name }) => {
-                const evidence = evidenceFor(name);
-                return (
-                  <li key={name}>
-                    <h3 className="text-xl font-medium">{name}</h3>
-                    {evidence.length > 0 && (
-                      <div className="mt-1 text-[0.9375rem] text-muted">
-                        {evidence.map((item) => (
-                          <p key={item}>{item}</p>
-                        ))}
-                      </div>
-                    )}
-                  </li>
-                );
-              })}
+            {skills.map((name) => {
+              const evidence = evidenceFor(name);
+              return (
+                <li key={name}>
+                  <h3 className="text-xl font-medium">{name}</h3>
+                  {evidence.length > 0 && (
+                    <div className="mt-1 text-[0.9375rem] text-muted">
+                      {evidence.map((item) => (
+                        <p key={item}>{item}</p>
+                      ))}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </Section>
       ))}

@@ -57,7 +57,7 @@
   },
   "about": {
     "title": "Crafting quality at every layer",
-    "story": "A software quality assurance engineer seeking manual or automation QA roles where I can contribute to organizational success through strong programming, analytical skills, and quality-driven experience.",
+    "story": "A QA Automation Engineer / SDET with 3+ years of experience in manual and automated software testing. Skilled in designing and maintaining scalable test automation frameworks using Cypress, Selenium, JavaScript, and TypeScript. Experienced in API testing, CI/CD pipelines, Agile Scrum, and AI-assisted software development. Passionate about delivering high-quality software through automation, modern engineering practices, and continuous improvement.",
     "professionalJourney": "Professional Journey",
     "expertise": "Areas of Expertise",
     "future": "Professional Goals",
@@ -89,9 +89,8 @@
   },
   "certifications": {
     "title": "Certifications",
-    "description": "Industry-recognized certifications validating expertise in quality engineering and cloud technologies.",
-    "verify": "{provider} website",
-    "id": "Credential ID"
+    "description": "Certificates in AI-driven testing, generative AI, prompt engineering, and agentic AI systems.",
+    "view": "View certificate (PDF)"
   },
   "courses": {
     "title": "Courses",
@@ -137,6 +136,7 @@
     "draftReady": "Your email app should now be open with this message. Press send there to finish.",
     "draftFallback": "Nothing opened? Write to",
     "direct": "Contact me directly",
+    "phone": "Phone",
     "location": "Location"
   },
   "seo": {
@@ -173,9 +173,9 @@
         "Studied computer systems engineering",
         "Arab American University"
       ],
-      "istqb": [
-        "Holds ISTQB Advanced Test Analyst",
-        "ISTQB, 2022"
+      "ai": [
+        "Trained in AI-driven test case generation",
+        "Milestones, 2026"
       ]
     }
   },
